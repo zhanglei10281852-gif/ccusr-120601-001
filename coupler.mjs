@@ -1,7 +1,9 @@
 import { createServer } from 'node:net';
 import { crc32 } from 'node:zlib';
 
-let boot=9;
+const site=process.argv[3]??'left';
+if(!['left','right'].includes(site))throw new Error('需要指定独立校准台');
+let boot=site==='left'?9:15;
 let route=4;
 const server=createServer(socket=>{
   let rx=Buffer.alloc(0);

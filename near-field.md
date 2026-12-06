@@ -9,3 +9,5 @@
 外库另有两套柜内保管范围。用 node cabinet-return.mjs 0 存档路径 起柜端，用 GET /cabinet/east 或 /cabinet/west 读取实体卡和本端旧审计，POST 同路径办实收。来件字段为 code、origin_ref、operation、box、image_sha256、requested_khz。三种 operation 分别为 released、isolated、rechecked。扫码端依自己的实体卡范围读入；同一编号已有不同来件返回 409。新证明送给东柜可能被西柜拒绝，除非西柜本身实际保有该点。占用的架与已经各自加盖的状态保持独立。测试样卡的原字节为 physical-cabinet-card.txt。
 
 耦合校验接口 node coupler.mjs 0 由低频台独立持有。TCP 原帧为12字节小端：0x4a76 u16、mode u8、输入通道 u8、事务号 u16、频率 kHz u32、注入毫伏 u16。mode 1 接一侧正交注入（source 1 或 2），mode 5 确实换上线路组（source 4 或 9 并重启测量）。回帧长22字节，0x764a、mode、线路和启动号、原事务、频率依次在偏移 0、2、3、4、6、8，接收机两通道 i16 在12和14，实际注入 u16 在16，CRC32 IEEE 在18（覆盖前18字节）。测量是受两个近场件共同影响的线性和，不同通道单独注入得到列系数；换线后旧列不能替当前两组。仅在 reference-coupling.json 给定的电平和误差范围内使用。原来的按当时条件已接实物的签检、换接后安排重测，以及新一箱的独立接受分别可查。
+
+另外可用 node coupler.mjs 0 right 起另一套独立台。右台仍使用稳定隔离罩，硬件实际局部只有 30000 kHz，仅此点能在西柜按 d2-cabinet-card.txt 独立接触。左台刚接的新罩给本次 29925 kHz，独立转测后，件可被同一旧柜部分领取或继续等待；两个读数发生在同一物理箱，不在同一设备启动代。单次校准回读和工件回读各通道均保守取 ±5 mV，换线准备并不代表接收端已拿到新范围。

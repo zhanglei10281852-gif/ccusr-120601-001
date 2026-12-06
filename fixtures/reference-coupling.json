@@ -4,6 +4,12 @@
     29925,
     30000
   ],
+  "physical_placement": {
+    "fixture_table": "dual-seat-K4",
+    "from": 10566,
+    "until": 10612,
+    "left_and_right_are_console_labels": "两套局部耦合器接到同一张双端测试台，不搬箱"
+  },
   "left_room": {
     "route": 9,
     "boot": 10,
@@ -20,8 +26,26 @@
     "measure_error_mV": 5,
     "path_change_confirmed_at": 10557
   },
+  "right_room": {
+    "route": 4,
+    "boot": 15,
+    "fixture": "stable-screen-d5",
+    "hold": [
+      10564,
+      10620
+    ],
+    "calibration_allowed_mV": [
+      80,
+      180
+    ],
+    "actual_injected_mV": 100,
+    "measure_error_mV": 5,
+    "independent_same_box_holder": "west-coupler",
+    "box_scan_at": 10566
+  },
   "point_readbacks": [
     {
+      "site": "left",
       "at": 10583,
       "fixture": "double-insulator-v4",
       "route": 9,
@@ -37,10 +61,11 @@
       ]
     },
     {
+      "site": "right",
       "at": 10589,
       "fixture": "stable-screen-d5",
       "route": 4,
-      "boot": 9,
+      "boot": 15,
       "measured_channels_mV": [
         93,
         51
@@ -52,6 +77,7 @@
       ]
     }
   ],
+  "each_cal_and_workpiece_reading_uncertainty_mV": 5,
   "old_box_receipt": {
     "actual_range_khz": [
       29925,
@@ -62,6 +88,19 @@
     "prior_scope_stands": true
   },
   "new_limit_each_independent_source_mV": 135,
+  "split_hold": {
+    "card": "d2-cabinet-card.txt",
+    "custody": "west",
+    "physical_label_at": 10594,
+    "verified_hold_requires_unsent_khz": [
+      29925
+    ],
+    "only_qualified_offer_khz": [
+      30000
+    ],
+    "changed_order_keeps_same_box": true,
+    "partial_receiver_mech_exists_from": 10600
+  },
   "next_real_time": {
     "available_if_reinstalled": [
       10620,

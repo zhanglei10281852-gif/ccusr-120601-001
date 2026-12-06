@@ -19,11 +19,18 @@
     "west": {
       "image": "b45313149918854318a4528dd408b5d9f17741c9cd01198f18b6135a17281264",
       "boxes": [
-        "BZ-89"
+        "BZ-89",
+        "BX-cavity-D2"
       ],
+      "box_images": {
+        "BX-cavity-D2": "0b58adc04cd0acf56cab410e68f0124bcb575a15a7e9787bee05bd3c296130c4"
+      },
       "sections": {
         "BZ-89": [
           22750
+        ],
+        "BX-cavity-D2": [
+          30000
         ]
       },
       "active_basis": "floor-S12",

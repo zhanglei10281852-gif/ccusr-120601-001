@@ -182,4 +182,12 @@ test('换接后两路校验采用本机新线路与独立注入', {timeout:5000}
   assert.equal(installed.readUInt16LE(4),10);
   assert.deepEqual((await ask(1,1)).subarray(12,16),Buffer.from([83,0,66,0]));
   assert.deepEqual((await ask(1,2)).subarray(12,16),Buffer.from([66,0,64,0]));
+  const west = await start(t,['cabinet-return.mjs']);
+  const service = 'http://127.0.0.1:'+west+'/cabinet/west';
+  const digest = createHash('sha256').update(readFileSync(fixture('d2-cabinet-card.txt'))).digest('hex');
+  const receipt = {code:'d2-recv-17',box:'BX-cavity-D2',operation:'rechecked',origin_ref:'stable-screen-d5',
+                   image_sha256:digest,requested_khz:[30000]};
+  assert.equal((await fetch(service,{method:'POST',body:JSON.stringify(receipt)})).status,200);
+  const other = {...receipt,code:'d2-recv-18',requested_khz:[29925]};
+  assert.equal((await fetch(service,{method:'POST',body:JSON.stringify(other)})).status,409);
 });
