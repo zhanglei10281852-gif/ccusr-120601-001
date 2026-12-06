@@ -1,0 +1,4 @@
+{"device": "left", "boot": 5, "connector": 8, "capture": [158, 167], "frequency_khz": [22525, 22600, 22675, 22750], "turntable_deg": 90, "i": [35, 221, 61, 602], "q": [2, 15, -8, 15], "tag": "unpack-BZ-89"}
+{"device": "right", "boot": 4, "connector": 7, "capture": [349, 357], "frequency_khz": [22525, 22600, 22675, 22750], "turntable_deg": 90, "i": [-29, -205, -56, -622], "q": [-3, -12, 7, -12], "tag": "unpack-BZ-89"}
+{"device": "right", "boot": 3, "connector": 7, "capture": [355, 366], "frequency_khz": [22525, 22600, 22675, 22750], "turntable_deg": 0, "i": [10, -21, -37, -28], "q": [-3, -14, 5, 2], "tag": "old-open"}
+{"device": "right", "boot": 4, "connector": 7, "capture": [365, 368], "frequency_khz": [22525, 22600, 22675, 22750], "turntable_deg": 90, "i": [10, -21, -37, -28], "q": [-3, -14, 5, 2], "tag": "other-unpack"}

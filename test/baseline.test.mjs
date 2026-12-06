@@ -5,6 +5,10 @@ import { spawn, spawnSync } from 'node:child_process';
 import { connect } from 'node:net';
 import { once } from 'node:events';
 import { createSocket } from 'node:dgram';
+import { createHash } from 'node:crypto';
+import { mkdtemp, rm, appendFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 
 const fixture = name => new URL('../fixtures/' + name, import.meta.url);
 
@@ -91,4 +95,40 @@ test('两路探头实收新点位，换接头后能查询新启动代', { timeou
   assert.equal(changed[3],8);
   assert.equal(changed.readUInt16LE(18),75);
   assert.equal((await ask(right,1,75)).readUInt16LE(4),4);
+});
+
+test('两个外库独立识别实际保管的频点和旧来件', { timeout:5000 }, async t => {
+  const port = await start(t,['cabinet-return.mjs']);
+  const url = 'http://127.0.0.1:' + port + '/cabinet/';
+  const digest = createHash('sha256').update(readFileSync(fixture('physical-cabinet-card.txt'))).digest('hex');
+  const ticket = { code:'tag-882',origin_ref:'prior-bz-89',operation:'isolated',box:'BZ-89',
+                   image_sha256:digest,requested_khz:[22600] };
+  const send = id => fetch(url+id,{method:'POST',body:JSON.stringify(ticket)});
+  assert.equal((await send('west')).status,409);
+  assert.equal((await send('east')).status,200);
+  assert.equal((await (await fetch(url+'west')).json()).audit[0].operation,'released');
+  assert.equal((await (await fetch(url+'east')).json()).audit[0].requested_khz[0],22600);
+});
+
+test('周转柜重开只保留自己的完整盘记录', { timeout:5000 }, async t => {
+  const area = await mkdtemp(join(tmpdir(),'emc-baseline-'));
+  t.after(() => rm(area,{recursive:true,force:true}));
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  const data = readFileSync(fixture('raw-sweep.bin'));
+  const id = digest(data);
+  const disk = join(area,'north.jsonl');
+  const store = await start(t,['spool.mjs','north','0',disk]);
+  const post = (port, body, offset) => fetch('http://127.0.0.1:'+port+'/disk/'+id,{
+    method:'POST', body, headers:{'x-raw-offset':String(offset),'x-raw-total':String(data.length),
+                                 'x-fragment-sha256':digest(body)}
+  });
+  assert.equal((await post(store,data.subarray(0,99),0)).status,200);
+  await appendFile(disk,'{"station":"north"');
+  const restored = await start(t,['spool.mjs','north','0',disk]);
+  assert.equal((await post(restored,data.subarray(99),99)).status,200);
+  const response = await fetch('http://127.0.0.1:'+restored+'/disk/'+id);
+  assert.deepEqual((await response.json()).fragments.map(row=>row.offset),[0,99]);
+  const separate = await start(t,['spool.mjs','south','0',disk]);
+  const foreign = await fetch('http://127.0.0.1:'+separate+'/disk/'+id);
+  assert.deepEqual((await foreign.json()).fragments,[]);
 });

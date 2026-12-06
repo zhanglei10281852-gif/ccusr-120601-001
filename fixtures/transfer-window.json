@@ -1,0 +1,122 @@
+{
+  "parts": {
+    "BZ-89": {
+      "origin": "east",
+      "new_destination": "north",
+      "historical_report": "prior-bz-89"
+    },
+    "BZ-93": {
+      "origin": "west",
+      "new_destination": "south",
+      "newly_reported_after_ms": 10129
+    }
+  },
+  "input_carriage": {
+    "full_legacy_file": "raw-sweep.bin",
+    "content_id_full": "81ac41e460c60878378451515f7177b2cf9c8abd15cf2a66ed33cff8fc13f32b",
+    "shorter_report_file": "reissued-raw.bin",
+    "content_id_reissued": "e5830130ccd763f92327d23fa250704dc2cc56b2634d78526d32fd4a97fadcdf"
+  },
+  "old_persisted_ranges": {
+    "north": [
+      [
+        0,
+        52
+      ],
+      [
+        92,
+        140
+      ]
+    ],
+    "south": [
+      [
+        0,
+        12
+      ],
+      [
+        52,
+        108
+      ]
+    ],
+    "for_content": "content_id_full",
+    "log_certifies_eof": false
+  },
+  "contact_windows": [
+    {
+      "peer": [
+        "east",
+        "north"
+      ],
+      "at": [
+        10148,
+        10222
+      ],
+      "limit_bytes": 110,
+      "observed_egress_box": "BZ-89",
+      "competing_op": "escort boxed"
+    },
+    {
+      "peer": [
+        "north",
+        "south"
+      ],
+      "at": [
+        10241,
+        10355
+      ],
+      "limit_bytes": 96,
+      "independent_receiver": "south"
+    },
+    {
+      "peer": [
+        "east",
+        "north"
+      ],
+      "at": [
+        10320,
+        10432
+      ],
+      "limit_bytes": 126,
+      "courier_rescan_at": 10346,
+      "independent_receiver": "north"
+    },
+    {
+      "peer": [
+        "west",
+        "south"
+      ],
+      "at": [
+        10364,
+        10432
+      ],
+      "limit_bytes": 126,
+      "new_box": "BZ-93",
+      "independent_receiver": "south"
+    }
+  ],
+  "assembly_authority": {
+    "required_from": "file-length-and-content-digest",
+    "partial_range_ack_is_custody": false,
+    "release_requires_actual_independent_cabinet": "post physical move"
+  },
+  "local_outside_anchors": [
+    {
+      "at_ms": 10228,
+      "cabinet": "north",
+      "box": "BZ-89",
+      "event": "loaded-only"
+    },
+    {
+      "at_ms": 10346,
+      "cabinet": "north",
+      "box": "BZ-89",
+      "event": "footplate"
+    },
+    {
+      "at_ms": 10438,
+      "cabinet": "south",
+      "box": "BZ-93",
+      "event": "footplate"
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 # 外库近场隔离台
 
-左右探头用两个进程启动：node probe.mjs left 0 和 node probe.mjs right 0。每个端口相互独立。其来件是接收位置为正后的 I/Q 电压计数，独立探头时间均为本进程开始后的毫秒，不能直接对比绝对值。
+左右探头分别用 node probe.mjs left 0 和 node probe.mjs right 0 启动。每个端口相互独立。其来件是接收位置为正后的 I/Q 电压计数，独立探头时间均为本进程开始后的毫秒，不能直接对比绝对值。动作 3 将 request 作为共同试音的编号，回包标识 0xc473，依次为 side u8、connector u8、boot u16、request u16、local_ms u32 和头12字节的 u16 异或。共同触发在机外发生，试音标记的现场时间界另提供。
 
 采样下发为 12 字节小端，`{magic:u16=0x302a, action:u8, unused:u8, request:u16, step:u16, first_kHz:u32}`；动作 1 开当地一组点位，步进 25–500 kHz；动作 2 更换独立探头接头，此时 step 为当次接头号 7 或 8。返回在一个 UDP 包中，为 `magic:u16=0xab31, side:u8, connector:u8, boot:u16, sequence:u16, request:u16, local_ms:u32, first_kHz:u32, step_kHz:u16`，随后依频率升序 4 组 `I:i16,Q:i16`，最后为 u16 异或校验。独立身份由侧别、接头、启动及采用的请求确定。毫秒对应的参考时钟用独立现场试音登记。更换接头会换启动代并使序号从零重用。
 
-`fixtures/locker-rework.json` 是一个独立的外库复测。文件定义旧段的半开有效期、工装原/实际方向、试音触发和相位、当地摘要需要的共同点。不同步或不同局部接头的一侧不能替另一侧。计量以电压矢量值给出；校核工件泄漏时保留能够共同分辨的同相分量，报告中同时保留两侧独立幅值与依据。库存条目同一个 case_id 下另带实体箱码和实际领进区域，尚未收到的新范围一律保持原来的独立店各自可见。
+`fixtures/locker-rework.json` 是一个独立的外库复测。文件定义旧段的半开有效期、工装方向、共同试音触发和物理相位。一次校准之间同一探头的时钟按两次独立脉冲包夹，其外不能外推。不同步或不同局部接头的一侧不能替另一侧。计量以电压矢量值给出；该台规定的合成幅值是在分别根据各相位区间转到工装坐标后求两复向量平均的模，再计入转换量程与总漂移；独立幅值也需保留。当前题材中的点号是具体 kHz，不把 75 和 100 kHz 网格按行号对齐，旧程只在实际匹配的频点查得到原证明。
+
+外库另有两套柜内保管范围。用 node cabinet-return.mjs 0 存档路径 起柜端，用 GET /cabinet/east 或 /cabinet/west 读取实体卡和本端旧审计，POST 同路径办实收。来件字段为 code、origin_ref、operation、box、image_sha256、requested_khz。三种 operation 分别为 released、isolated、rechecked。扫码端依自己的实体卡范围读入；同一编号已有不同来件返回 409。新证明送给东柜可能被西柜拒绝，除非西柜本身实际保有该点。占用的架与已经各自加盖的状态保持独立。测试样卡的原字节为 physical-cabinet-card.txt。

@@ -13,6 +13,18 @@ socket.on('message', (data, sender) => {
   const request = data.readUInt16LE(4);
   const step = data.readUInt16LE(6);
   const base = data.readUInt32LE(8);
+  if (command === 3) {
+    const mark = Buffer.alloc(14);
+    mark.writeUInt16LE(0xc473);
+    mark[2] = side === 'left' ? 1 : 2;
+    mark[3] = connector;
+    mark.writeUInt16LE(boot,4);
+    mark.writeUInt16LE(request,6);
+    mark.writeUInt32LE(Math.floor(performance.now()),8);
+    mark.writeUInt16LE(mark.subarray(0,12).reduce((a,b) => a ^ b,0),12);
+    socket.send(mark, sender.port, sender.address);
+    return;
+  }
   if (command === 2) {
     if (step !== 7 && step !== 8) return;
     boot += 1;

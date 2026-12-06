@@ -1,0 +1,46 @@
+{
+  "cabinets": {
+    "east": {
+      "image": "b45313149918854318a4528dd408b5d9f17741c9cd01198f18b6135a17281264",
+      "boxes": [
+        "BZ-89"
+      ],
+      "sections": {
+        "BZ-89": [
+          22525,
+          22600,
+          22675
+        ]
+      },
+      "active_basis": "floor-S13",
+      "occupied_rack": "hinge-rack-17",
+      "recorded_return_at_ms": 9870
+    },
+    "west": {
+      "image": "b45313149918854318a4528dd408b5d9f17741c9cd01198f18b6135a17281264",
+      "boxes": [
+        "BZ-89"
+      ],
+      "sections": {
+        "BZ-89": [
+          22750
+        ]
+      },
+      "active_basis": "floor-S12",
+      "occupied_rack": "physical-wall-19",
+      "keeps_old_open_at_ms": 9901
+    }
+  },
+  "history": [
+    {
+      "code": "prior-bz-89",
+      "deviceID": "west",
+      "operation": "released",
+      "origin_ref": "old-cut-7",
+      "box": "BZ-89",
+      "requested_khz": [
+        22750
+      ]
+    }
+  ]
+}

@@ -44,6 +44,78 @@
     "basis_at_open": "floor-S12",
     "keeps_received_for_old_scope": true
   },
+  "authoritative_scope": {
+    "half_open_khz": [
+      22525,
+      22750
+    ],
+    "suspect": {
+      "raw_source": "box-nearfield.ndjson",
+      "scope": [
+        22525,
+        22600,
+        22675
+      ]
+    },
+    "old_grid_khz": 100,
+    "retired_point_khz": 22750,
+    "max_coherent_mV": 155.0,
+    "conversion_mV_per_IQ_unit": [
+      0.98,
+      1.02
+    ],
+    "measurement_drift_mV": [
+      0,
+      4.2
+    ],
+    "same_reference_if_on_new_connector": true
+  },
+  "sync_pulses": [
+    {
+      "device": "left",
+      "boot": 5,
+      "connector": 8,
+      "at_local": 148,
+      "common": [
+        9960,
+        9962
+      ],
+      "marker": 91
+    },
+    {
+      "device": "right",
+      "boot": 4,
+      "connector": 7,
+      "at_local": 340,
+      "common": [
+        9961,
+        9963
+      ],
+      "marker": 91
+    },
+    {
+      "device": "left",
+      "boot": 5,
+      "connector": 8,
+      "at_local": 195,
+      "common": [
+        10007,
+        10010
+      ],
+      "marker": 92
+    },
+    {
+      "device": "right",
+      "boot": 4,
+      "connector": 7,
+      "at_local": 386,
+      "common": [
+        10007,
+        10010
+      ],
+      "marker": 92
+    }
+  ],
   "post_repair_or_ready": [
     {
       "receiver": "left",
