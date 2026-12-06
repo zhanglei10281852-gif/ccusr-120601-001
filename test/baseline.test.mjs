@@ -6,6 +6,7 @@ import { connect } from 'node:net';
 import { once } from 'node:events';
 import { createSocket } from 'node:dgram';
 import { createHash } from 'node:crypto';
+import { crc32 } from 'node:zlib';
 import { mkdtemp, rm, appendFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -158,4 +159,27 @@ test('换出货架先有实体离开，重新安装后才接续新箱', { timeou
   assert.equal((await post(nextDesk+'/register',registration)).status,200);
   assert.equal((await post(nextDesk,{code:'ticket-91',operation:'released',box:'BX-18',requested_khz:[30000],
                                     origin_ref:'new-dwell-90',image_sha256:card})).status,200);
+});
+
+test('换接后两路校验采用本机新线路与独立注入', {timeout:5000},async t=>{
+  const port=await start(t,['coupler.mjs']);
+  const ask=async(mode,source)=>{
+    const data=Buffer.alloc(12);
+    data.writeUInt16LE(0x4a76);
+    data[2]=mode;data[3]=source;
+    data.writeUInt16LE(144,4);
+    data.writeUInt32LE(29925,6);
+    data.writeUInt16LE(100,10);
+    const output=[];
+    const socket=connect(port,'127.0.0.1',()=>socket.end(data));
+    for await(const bytes of socket) output.push(bytes);
+    const response=Buffer.concat(output);
+    assert.equal(response.readUInt32LE(18),crc32(response.subarray(0,18)));
+    return response;
+  };
+  assert.deepEqual((await ask(1,1)).subarray(12,16),Buffer.from([100,0,28,0]));
+  const installed=await ask(5,9);
+  assert.equal(installed.readUInt16LE(4),10);
+  assert.deepEqual((await ask(1,1)).subarray(12,16),Buffer.from([83,0,66,0]));
+  assert.deepEqual((await ask(1,2)).subarray(12,16),Buffer.from([66,0,64,0]));
 });

@@ -1,0 +1,73 @@
+{
+  "new_job": "BX-cavity-D2",
+  "new_package_requires_point_khz": [
+    29925,
+    30000
+  ],
+  "left_room": {
+    "route": 9,
+    "boot": 10,
+    "fixture": "double-insulator-v4",
+    "hold": [
+      10559,
+      10612
+    ],
+    "calibration_allowed_mV": [
+      80,
+      180
+    ],
+    "actual_injected_mV": 100,
+    "measure_error_mV": 5,
+    "path_change_confirmed_at": 10557
+  },
+  "point_readbacks": [
+    {
+      "at": 10583,
+      "fixture": "double-insulator-v4",
+      "route": 9,
+      "boot": 10,
+      "measured_channels_mV": [
+        111,
+        103
+      ],
+      "frequency_khz": 29925,
+      "possible_per_source_mV": [
+        0,
+        220
+      ]
+    },
+    {
+      "at": 10589,
+      "fixture": "stable-screen-d5",
+      "route": 4,
+      "boot": 9,
+      "measured_channels_mV": [
+        93,
+        51
+      ],
+      "frequency_khz": 30000,
+      "possible_per_source_mV": [
+        0,
+        220
+      ]
+    }
+  ],
+  "old_box_receipt": {
+    "actual_range_khz": [
+      29925,
+      30000
+    ],
+    "consumer": "south",
+    "box": "BX-18",
+    "prior_scope_stands": true
+  },
+  "new_limit_each_independent_source_mV": 135,
+  "next_real_time": {
+    "available_if_reinstalled": [
+      10620,
+      10690
+    ],
+    "new_accept_only_when_scanned": true,
+    "old_receiver_can_observe_partial": "local-emc-3"
+  }
+}
