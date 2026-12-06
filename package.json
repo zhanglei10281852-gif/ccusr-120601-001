@@ -7,6 +7,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:domain": "node --test test/domain.test.mjs",
+    "test:e2e": "node --test test/workstation.e2e.test.mjs",
+    "start": "node workstation.mjs",
+    "workstation": "node workstation.mjs"
   }
 }
