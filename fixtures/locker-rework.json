@@ -1,0 +1,76 @@
+{
+  "site": "remote-locker-E",
+  "physical_box": "BZ-89",
+  "part": "module-new-199",
+  "snapshot": {
+    "received_for_previous_qualification_at": 9712,
+    "source_basis": "floor-S13",
+    "frequencies_khz": [
+      22525,
+      22600,
+      22675,
+      22750
+    ],
+    "packing_holds": [
+      "hold-only-22750"
+    ],
+    "native_resolution_khz": 75
+  },
+  "triage": {
+    "opened_at": 9870,
+    "witness": "unpack-BZ-89",
+    "control_checkout": "hinge-rack-17",
+    "suspect_half_open_khz": [
+      22525,
+      22750
+    ],
+    "phases_millideg": {
+      "left": [
+        600,
+        1300
+      ],
+      "right": [
+        176000,
+        183000
+      ]
+    },
+    "relative_time_error_ms": 6,
+    "physical_angle_deg": 90,
+    "calibration_loss_upper_cdb": 43,
+    "isolation_other_bay_at": 9907
+  },
+  "second_consumer": {
+    "local": "west-cabinet",
+    "basis_at_open": "floor-S12",
+    "keeps_received_for_old_scope": true
+  },
+  "post_repair_or_ready": [
+    {
+      "receiver": "left",
+      "connector": 8,
+      "boot": 5,
+      "adopted_after": 9950,
+      "temperature_c": [
+        16.9,
+        17.4
+      ]
+    },
+    {
+      "receiver": "right",
+      "connector": 7,
+      "boot": 4,
+      "adopted_after": 9944,
+      "temperature_c": [
+        16.8,
+        17.4
+      ]
+    },
+    {
+      "receiver": "right",
+      "boot": 3,
+      "received_at": 9955,
+      "physical_at": 9644,
+      "replayed": true
+    }
+  ]
+}

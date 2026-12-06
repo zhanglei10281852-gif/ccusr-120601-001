@@ -1,0 +1,145 @@
+{
+  "time_standard": "本班开线的共同秒；原始采样短轴单独给出",
+  "shared_source": {
+    "equipment": "REF-T21",
+    "available": [
+      100,
+      240
+    ],
+    "to_bay_min_s": {
+      "A": 11,
+      "B": 12
+    },
+    "settle_s": {
+      "A": 14,
+      "B": 18
+    },
+    "qualified_scan_min_s": {
+      "A": 55,
+      "B": 56
+    },
+    "swap_without_first_setup_s": 19,
+    "cannot_pause": true
+  },
+  "phases": {
+    "A": {
+      "work": "board-A",
+      "held_predecessor": "press-62",
+      "base_bands": [
+        "narrow-22"
+      ],
+      "base_reference": "A-press-only",
+      "fixture": "notch-9",
+      "base_slot": [
+        128,
+        192
+      ],
+      "base_duration_s": 37,
+      "first_due": 192,
+      "first_actual_alteration_unless_redirected_at": 243,
+      "collect_at": 253,
+      "full_capture_duration_after_reference_s": 31,
+      "full_prechecked_fixture_prep_at": 153,
+      "full_bands": [
+        "narrow-22",
+        "wide-27"
+      ]
+    },
+    "B": {
+      "work": "board-B",
+      "held_predecessor": "aging-row-11",
+      "base_bands": [
+        "aging-entry"
+      ],
+      "base_reference": "B-aging-only",
+      "fixture": "jaw-5",
+      "base_slot": [
+        133,
+        193
+      ],
+      "base_duration_s": 33,
+      "first_due": 193,
+      "first_actual_alteration_unless_redirected_at": 244,
+      "collect_at": 253,
+      "full_capture_duration_after_reference_s": 37,
+      "full_prechecked_fixture_prep_at": 152,
+      "full_bands": [
+        "aging-entry",
+        "wide-31"
+      ]
+    }
+  },
+  "separate_base_bays": true,
+  "qualification": {
+    "minimum_completed_full": 1,
+    "old_base_is_local_only": true,
+    "split_source_transfer": false
+  },
+  "proof_examples": {
+    "sweep_7": {
+      "boot": 7,
+      "add_common_ms": [
+        995,
+        1001
+      ],
+      "connector": "braid-1",
+      "expected_atten_db": 10,
+      "band_limits_cdbuv": {
+        "narrow-22": -3150
+      },
+      "uncertainty_cdb": [
+        38,
+        75
+      ]
+    },
+    "sweep_8": {
+      "boot": 8,
+      "add_common_ms": [
+        5152,
+        5157
+      ],
+      "connector": "braid-2",
+      "expected_atten_db": 20,
+      "uncertainty_cdb": [
+        29,
+        59
+      ]
+    },
+    "background": {
+      "braid-1": {
+        "reference": "room-A-7",
+        "drift_cdb": [
+          20,
+          44
+        ]
+      },
+      "braid-2": {
+        "reference": "room-A-8",
+        "drift_cdb": [
+          27,
+          51
+        ],
+        "frequency_spans_kHz": [
+          [
+            22400,
+            22500
+          ]
+        ]
+      }
+    },
+    "same_angle_readers": {
+      "turntable-A": {
+        "boot": 5,
+        "degrees": 0,
+        "from_ms": 4020,
+        "until_ms": 4350
+      },
+      "turntable-late": {
+        "boot": 4,
+        "degrees": 90,
+        "received_ms": 4348,
+        "observed_ms": 3930
+      }
+    }
+  }
+}

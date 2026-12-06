@@ -1,0 +1,7 @@
+{"action": "request", "at_ms": 5010, "operator": "bench-5", "case": "field-D7", "fixture": "notch-13", "zone": "south", "request_kHz": [22400, 22500, 22600, 22700], "orientation": 0, "collector": "locker-east"}
+{"action": "interlock", "at_ms": 5219, "device": "south-entry", "boot": 8, "physically_closed": false}
+{"action": "replace-connector", "at_ms": 5420, "device": "hinge-S", "old": "braid-1", "actual": "braid-2"}
+{"action": "door-closed", "at_ms": 5450, "device": "south-entry", "boot": 8, "physically_closed": true}
+{"action": "operator-correction", "at_ms": 8200, "case": "field-D7", "scope_kHz": [22600, 22700], "local_box": "north-archive-28", "arrived": true, "reference": "south-room-12"}
+{"action": "mechanical-adoption", "at_ms": 8414, "case": "field-D7", "device": "turntable-S", "boot": 12, "fixture": "notch-13", "angle": 0}
+{"action": "independent-calibration", "at_ms": 8471, "reference": "south-room-12", "span_kHz": [22600, 22700], "same_cable": "braid-2", "drift_cdb": [14, 30], "certificate_valid_until_ms": 8870}

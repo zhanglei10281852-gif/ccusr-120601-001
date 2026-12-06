@@ -1,0 +1,152 @@
+{
+  "preceding_leases": {
+    "A": {
+      "work": "board-A",
+      "holder": "press-62",
+      "occupied_before": 95,
+      "can_prepare_without_altering_board": true,
+      "base_actual": [
+        128,
+        165
+      ],
+      "original_fixture_held_through": 224,
+      "alteration_earliest": 243
+    },
+    "B": {
+      "work": "board-B",
+      "holder": "aging-row-11",
+      "occupied_before": 94,
+      "can_load_without_power": true,
+      "base_actual": [
+        133,
+        166
+      ],
+      "original_fixture_held_through": 229,
+      "alteration_earliest": 244
+    }
+  },
+  "conditional_site_native": {
+    "grant-to-A": {
+      "board": "board-A",
+      "room": "east",
+      "fixture": "notch-9",
+      "clock_offset_s": [
+        8,
+        10
+      ],
+      "reference": "REF-T21/east/t143",
+      "transfer_arrived": 111,
+      "actual_reference_range": [
+        125,
+        180
+      ],
+      "door_interlock_s": [
+        161,
+        218
+      ],
+      "turntable_actual_angle": 0,
+      "turntable_held_s": [
+        162,
+        217
+      ],
+      "scan_native_range": [
+        174,
+        201
+      ],
+      "frequency_khz": [
+        22400,
+        22500,
+        22600,
+        22700
+      ],
+      "amplitude_cdbuv": [
+        -4120,
+        -4365,
+        -4012,
+        -3919
+      ],
+      "background_revision": "east-basis-E7",
+      "calibration_error_cdb": [
+        -47,
+        66
+      ],
+      "background_cdbuv": [
+        -6810,
+        -6640,
+        -6420,
+        -6760
+      ],
+      "limit_cdbuv": [
+        -3350,
+        -3400,
+        -3170,
+        -3250
+      ],
+      "locker_available_s": [
+        222,
+        253
+      ]
+    },
+    "grant-to-B": {
+      "board": "board-B",
+      "room": "west",
+      "fixture": "jaw-5",
+      "clock_offset_s": [
+        3,
+        5
+      ],
+      "reference": "REF-T21/west/t310",
+      "transfer_arrived": 112,
+      "actual_reference_range": [
+        130,
+        186
+      ],
+      "door_interlock_s": [
+        168,
+        232
+      ],
+      "turntable_actual_angle": 90,
+      "turntable_held_s": [
+        166,
+        233
+      ],
+      "scan_native_range": [
+        184,
+        218
+      ],
+      "frequency_khz": [
+        29900,
+        30000,
+        30100,
+        30200
+      ],
+      "amplitude_cdbuv": [
+        -4944,
+        -4650,
+        -4889,
+        -4298
+      ],
+      "background_revision": "west-basis-B3",
+      "calibration_error_cdb": [
+        -63,
+        82
+      ],
+      "background_cdbuv": [
+        -6520,
+        -6610,
+        -6760,
+        -6700
+      ],
+      "limit_cdbuv": [
+        -3700,
+        -3850,
+        -3770,
+        -3990
+      ],
+      "locker_available_s": [
+        232,
+        253
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"rack": "red", "pass": "fan-42", "boot": 11, "part": 0, "start": 22400, "spacing_kHz": 100, "offset": 0, "count": 4, "position": 0, "milli_witness": [4250, 4255], "centi_dbuV": [-4420, -4290], "phase": "real-unit"}
+{"rack": "red", "pass": "fan-42", "boot": 11, "part": 2, "start": 22400, "spacing_kHz": 100, "offset": 3, "count": 4, "position": 0, "milli_witness": [4291, 4297], "centi_dbuV": [-3870], "phase": "real-unit"}
+{"rack": "red", "pass": "fan-42", "boot": 11, "part": 1, "start": 22400, "spacing_kHz": 100, "offset": 2, "count": 4, "position": 90, "milli_witness": [4301, 4306], "centi_dbuV": [-4680], "phase": "real-unit"}
+{"rack": "red", "pass": "return-D7", "boot": 12, "part": 1, "start": 22400, "spacing_kHz": 100, "offset": 2, "count": 4, "position": 0, "milli_witness": [8517, 8523], "centi_dbuV": [-4380], "phase": "real-unit"}
