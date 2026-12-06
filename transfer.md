@@ -5,3 +5,5 @@
 原始扫频按旧台或现场射频模块契约采纳。交接中先实际接收对应工位收件，再按外库保有的频点和实际接进的箱号确认加盖。fixtures/transfer-window.json 给出分片可实际接触时间、现场标签与两侧该轮真实看到的物理扫描。来件的摘要用于查明是哪次完整对象，柜内存在某份部分材料或拥有旧票均无权代替新的现场出库。
 
 旧保管客户端运行 node checkout-proof.mjs north fixtures/north-retained.json fixtures/bench-archive.pub 10450，本地另一个签发范围可在 south 使用 fixtures/south-legacy.json。外壳 message 和 signature 为 base64，message 是原样 UTF-8 JSON，验签针对其原字节。柜对前序接收到的实体箱和频点实际签收，通过后再以自己的接收处理来办。仅当此份授权签给本端且支持范围里的原件全部到齐，旧保管端才能消费已办回单。柜的频点权限不是反向路由，局部退回需真实通知并重新证成受理。公钥是历史合成签发台的核验钥。新回合使用另行生成的本地联调归属，旧授权历史可复核。
+
+南端新箱的已有历史包是 fixtures/south-replacement.json，柜应另在本地收到。archive 固定链路在柜来件的单独时标上起作用，不能把授权文件的字节算入车载接触容量。独立定位架可以从 node rack.mjs south-L4 0 柜台盘路径 启动，也可以单独起 south-L7。接口为 TCP JSON 行，kind=probe 查看本地物态；kind 为 open、lift、lock-adapter、seat 的动作带本机 boot 和本次 ref。实体从架取走要给 box 与独立 beam_contact=clear；换夹具需实体不在且给实际 orientation 和 width；seat 需同一朝向且包宽不超过当前夹持，并带 box。单只挡板状态无法代表空架。启动代变化后查旧动作及当前实物再办理下一件，任一旧 ref 保留原来件。

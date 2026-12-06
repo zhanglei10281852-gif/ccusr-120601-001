@@ -2,3 +2,5 @@ fixtures/*.bin -text
 fixtures/*-card.txt -text
 fixtures/custody-*.txt -text
 fixtures/ref-witness-*.txt -text
+fixtures/box-nearfield.ndjson -text
+fixtures/west-legacy-*.txt -text

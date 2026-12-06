@@ -14,8 +14,8 @@
   "input_carriage": {
     "full_legacy_file": "raw-sweep.bin",
     "content_id_full": "81ac41e460c60878378451515f7177b2cf9c8abd15cf2a66ed33cff8fc13f32b",
-    "shorter_report_file": "reissued-raw.bin",
-    "content_id_reissued": "e5830130ccd763f92327d23fa250704dc2cc56b2634d78526d32fd4a97fadcdf"
+    "shorter_report_file": "bz93-dwell.bin",
+    "content_id_reissued": "bcd13333515004e8d2739cb4d90494816d773dc2143e7a8bb27fa6dbad0da16b"
   },
   "required_originals": {
     "reference": {
@@ -35,6 +35,12 @@
       "bytes": 30,
       "sha256": "cd9c2fb83b53dabb896f6719a364578c047b9752cb0a06614bacd8a0e9fa4234",
       "available_from": 10101
+    },
+    "custody_south": {
+      "source": "custody-south.txt",
+      "bytes": 31,
+      "sha256": "b26776ef5d53869ff3003f71c817e8bf078a553bca7c164288122ca2cbf475d9",
+      "available_from": 10359
     }
   },
   "old_persisted_ranges": {
@@ -129,7 +135,7 @@
       "independent_receiver": "south",
       "physically_sent_from": [
         "shorter_report_file",
-        "custody_west",
+        "custody_south",
         "reference"
       ]
     }
@@ -145,8 +151,22 @@
     ],
     "south_needs": [
       "shorter_report_file",
-      "custody_west",
+      "custody_south",
       "reference"
+    ]
+  },
+  "independent_fixed_archive_bus": {
+    "not_charged_to_vehicle_radio": true,
+    "north_delivery_at": 10441,
+    "south_delivery_at": 10443,
+    "actual_adoption_requires_separate_box_scan": true,
+    "north_originals": [
+      "north-retained.json",
+      "box-nearfield.ndjson"
+    ],
+    "south_originals": [
+      "south-replacement.json",
+      "second-cabinet-card.txt"
     ]
   },
   "local_outside_anchors": [
@@ -167,6 +187,22 @@
       "cabinet": "south",
       "box": "BZ-93",
       "event": "footplate"
+    },
+    {
+      "at_ms": 10455,
+      "cabinet": "south",
+      "box": "BZ-93",
+      "event": "actual-rack",
+      "intake": "L4",
+      "gated_by": "south-replacement-15"
+    },
+    {
+      "at_ms": 10465,
+      "cabinet": "south",
+      "box": "BZ-93",
+      "event": "packed-and-released",
+      "frees_slot_for": "waiting-order-X6",
+      "line": "D8"
     }
   ]
 }

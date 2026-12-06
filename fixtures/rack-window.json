@@ -1,0 +1,95 @@
+{
+  "racks": {
+    "south-L4": {
+      "initial_box": "BZ-93",
+      "initial_width_mm": 380,
+      "orientation": 90,
+      "axes": [
+        0,
+        90
+      ],
+      "min_width_mm": 360,
+      "max_width_mm": 460
+    },
+    "south-L7": {
+      "initial_box": null,
+      "initial_width_mm": 420,
+      "orientation": 0,
+      "axes": [
+        0
+      ],
+      "min_width_mm": 400,
+      "max_width_mm": 430
+    }
+  },
+  "local_field": [
+    {
+      "at": 10452,
+      "rack": "south-L4",
+      "event": "door-open",
+      "held_actual": "BZ-93"
+    },
+    {
+      "at": 10456,
+      "rack": "south-L4",
+      "event": "photo-emitter",
+      "decoded_tag": "BZ-93",
+      "beam_contact": "failed-clear",
+      "held_actual": "BZ-93"
+    },
+    {
+      "at": 10458,
+      "rack": "south-L7",
+      "event": "other-carrier",
+      "holds_until": 10570,
+      "request": "calibration tool south"
+    },
+    {
+      "at": 10465,
+      "rack": "south-L4",
+      "event": "photo-emitter",
+      "decoded_tag": "BZ-93",
+      "beam_contact": "clear",
+      "held_actual": null
+    },
+    {
+      "at": 10482,
+      "rack": "south-L4",
+      "event": "new-adapter-physical",
+      "axis": 0,
+      "board_caliper_width_mm": [
+        419,
+        430
+      ],
+      "actually_locked": true
+    },
+    {
+      "at": 10504,
+      "rack": "south-L4",
+      "event": "order-physical-seat",
+      "id": "BX-18",
+      "witness_plate": "south-frame-18",
+      "axis": 0
+    }
+  ],
+  "next_request": {
+    "queue": "waiting-order-X6",
+    "box": "BX-18",
+    "received_at": 10438,
+    "native_direction_deg": 0,
+    "side_mm": [
+      398,
+      410
+    ],
+    "max_pack_at": 10545,
+    "requested_khz": [
+      29925,
+      30000,
+      30075,
+      30150
+    ],
+    "retest_before_packing_ms": 25,
+    "independent_consumer": "south",
+    "site_reference": "south-W14"
+  }
+}

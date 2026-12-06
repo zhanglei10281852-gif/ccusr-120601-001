@@ -29,6 +29,22 @@
       "active_basis": "floor-S12",
       "occupied_rack": "physical-wall-19",
       "keeps_old_open_at_ms": 9901
+    },
+    "south": {
+      "image": "444bdc44fde7d97cb6f4799a8cbc6d11d616c7938c2462e52dce217e2a2e72a1",
+      "boxes": [
+        "BZ-93"
+      ],
+      "sections": {
+        "BZ-93": [
+          29900,
+          30000,
+          30075
+        ]
+      },
+      "active_basis": "south-W14",
+      "physical_gate_at_ms": 10438,
+      "rack_can_be_reused_when": "actual receipt plus authorization"
     }
   },
   "history": [

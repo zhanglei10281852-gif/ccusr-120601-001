@@ -132,3 +132,19 @@ test('周转柜重开只保留自己的完整盘记录', { timeout:5000 }, async
   const foreign = await fetch('http://127.0.0.1:'+separate+'/disk/'+id);
   assert.deepEqual((await foreign.json()).fragments,[]);
 });
+
+test('换出货架先有实体离开，重新安装后才接续新箱', { timeout:5000 }, async t => {
+  const area = await mkdtemp(join(tmpdir(),'emc-rack-'));
+  t.after(() => rm(area,{recursive:true,force:true}));
+  const disk = join(area,'r.json');
+  const first = await start(t,['rack.mjs','south-L4','0',disk]);
+  assert.equal((await command(first,{kind:'open',boot:1,ref:'mech-414'})).cargo,'BZ-93');
+  const lock = {kind:'lock-adapter',ref:'lock-083',orientation:0,width:423};
+  assert.equal((await command(first,{...lock,boot:1})).rejected,'physical-state');
+  assert.equal((await command(first,{kind:'lift',boot:1,ref:'lift-413',box:'BZ-93',beam_contact:'clear'})).cargo,null);
+  const restored = await start(t,['rack.mjs','south-L4','0',disk]);
+  assert.equal((await command(restored,{...lock,boot:1})).wrong_boot,2);
+  assert.equal((await command(restored,{...lock,boot:2})).orientation,0);
+  const seat = {kind:'seat',boot:2,ref:'seat-537',orientation:0,width:409,box:'BX-18'};
+  assert.equal((await command(restored,seat)).cargo,'BX-18');
+});
