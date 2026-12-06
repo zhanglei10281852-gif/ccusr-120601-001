@@ -138,6 +138,12 @@ test('换出货架先有实体离开，重新安装后才接续新箱', { timeou
   t.after(() => rm(area,{recursive:true,force:true}));
   const disk = join(area,'r.json');
   const first = await start(t,['rack.mjs','south-L4','0',disk]);
+  const cabinet = await start(t,['cabinet-return.mjs','0',join(area,'cabinet.json'),String(first)]);
+  const service = 'http://127.0.0.1:'+cabinet+'/cabinet/south';
+  const card = createHash('sha256').update(readFileSync(fixture('third-cabinet-card.txt'))).digest('hex');
+  const registration = { box:'BX-18',image_sha256:card,rack_receipt:'seat-537',frequencies:[29925,30000,30075,30150] };
+  const post = (uri, body) => fetch(uri,{method:'POST',body:JSON.stringify(body)});
+  assert.equal((await post(service+'/register',registration)).status,409);
   assert.equal((await command(first,{kind:'open',boot:1,ref:'mech-414'})).cargo,'BZ-93');
   const lock = {kind:'lock-adapter',ref:'lock-083',orientation:0,width:423};
   assert.equal((await command(first,{...lock,boot:1})).rejected,'physical-state');
@@ -147,4 +153,9 @@ test('换出货架先有实体离开，重新安装后才接续新箱', { timeou
   assert.equal((await command(restored,{...lock,boot:2})).orientation,0);
   const seat = {kind:'seat',boot:2,ref:'seat-537',orientation:0,width:409,box:'BX-18'};
   assert.equal((await command(restored,seat)).cargo,'BX-18');
+  const adopted = await start(t,['cabinet-return.mjs','0',join(area,'cabinet.json'),String(restored)]);
+  const nextDesk = 'http://127.0.0.1:'+adopted+'/cabinet/south';
+  assert.equal((await post(nextDesk+'/register',registration)).status,200);
+  assert.equal((await post(nextDesk,{code:'ticket-91',operation:'released',box:'BX-18',requested_khz:[30000],
+                                    origin_ref:'new-dwell-90',image_sha256:card})).status,200);
 });

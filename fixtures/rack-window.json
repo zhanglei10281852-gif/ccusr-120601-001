@@ -90,6 +90,25 @@
     ],
     "retest_before_packing_ms": 25,
     "independent_consumer": "south",
-    "site_reference": "south-W14"
+    "site_reference": "south-W14",
+    "body_card": "third-cabinet-card.txt",
+    "pose_receipt": "seat-537",
+    "amplitude_limits_cdbuv": [
+      -3270,
+      -3300,
+      -3460,
+      -3270
+    ],
+    "new_room_age_valid_to_ms": 10550,
+    "paired_background_cdbuv": [
+      -6660,
+      -6830,
+      -6650,
+      -6710
+    ],
+    "atten_uncertainty_cdb": [
+      24,
+      38
+    ]
   }
 }
