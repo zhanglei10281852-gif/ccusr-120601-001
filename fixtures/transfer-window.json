@@ -17,6 +17,26 @@
     "shorter_report_file": "reissued-raw.bin",
     "content_id_reissued": "e5830130ccd763f92327d23fa250704dc2cc56b2634d78526d32fd4a97fadcdf"
   },
+  "required_originals": {
+    "reference": {
+      "source": "ref-witness-E7.txt",
+      "bytes": 28,
+      "sha256": "bd44cfa122a239ccd485ca9d8605f87d511da47b56b669b23ef909e444eca7e3",
+      "available_from": 10322
+    },
+    "custody_east": {
+      "source": "custody-east.txt",
+      "bytes": 33,
+      "sha256": "6cc9e1b91b55599c3f0935359764db53e702cf990db6a28f048bd96565c62382",
+      "available_from": 10103
+    },
+    "custody_west": {
+      "source": "custody-west.txt",
+      "bytes": 30,
+      "sha256": "cd9c2fb83b53dabb896f6719a364578c047b9752cb0a06614bacd8a0e9fa4234",
+      "available_from": 10101
+    }
+  },
   "old_persisted_ranges": {
     "north": [
       [
@@ -51,9 +71,19 @@
         10148,
         10222
       ],
-      "limit_bytes": 110,
+      "limit_bytes": 72,
       "observed_egress_box": "BZ-89",
-      "competing_op": "escort boxed"
+      "competing_op": "escort boxed",
+      "physically_sent_from": [
+        "full_legacy_file",
+        "custody_east"
+      ],
+      "inaccessible_raw_ranges": [
+        [
+          140,
+          180
+        ]
+      ]
     },
     {
       "peer": [
@@ -78,6 +108,11 @@
       ],
       "limit_bytes": 126,
       "courier_rescan_at": 10346,
+      "physically_sent_from": [
+        "full_legacy_file",
+        "custody_east",
+        "reference"
+      ],
       "independent_receiver": "north"
     },
     {
@@ -89,15 +124,30 @@
         10364,
         10432
       ],
-      "limit_bytes": 126,
+      "limit_bytes": 184,
       "new_box": "BZ-93",
-      "independent_receiver": "south"
+      "independent_receiver": "south",
+      "physically_sent_from": [
+        "shorter_report_file",
+        "custody_west",
+        "reference"
+      ]
     }
   ],
   "assembly_authority": {
     "required_from": "file-length-and-content-digest",
     "partial_range_ack_is_custody": false,
-    "release_requires_actual_independent_cabinet": "post physical move"
+    "release_requires_actual_independent_cabinet": "post physical move",
+    "north_needs": [
+      "full_legacy_file",
+      "custody_east",
+      "reference"
+    ],
+    "south_needs": [
+      "shorter_report_file",
+      "custody_west",
+      "reference"
+    ]
   },
   "local_outside_anchors": [
     {

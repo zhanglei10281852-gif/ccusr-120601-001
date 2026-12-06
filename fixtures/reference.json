@@ -75,6 +75,28 @@
     "old_base_is_local_only": true,
     "split_source_transfer": false
   },
+  "requested_points_khz": {
+    "A": {
+      "narrow-22": [
+        22400,
+        22500
+      ],
+      "wide-27": [
+        22600,
+        22700
+      ]
+    },
+    "B": {
+      "aging-entry": [
+        29900,
+        30000
+      ],
+      "wide-31": [
+        30100,
+        30200
+      ]
+    }
+  },
   "proof_examples": {
     "sweep_7": {
       "boot": 7,
